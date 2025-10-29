@@ -1,0 +1,49 @@
+Sandu Bogdan-Stefan - 311CC
+
+    In implementarea programului, am inceput, dupa citirea datelor, prin a initializa
+si construi un MinHeap, in care, initial, am introdus ca elemente niste elemnte de tip nod,
+alcatuite din elemente de tip satelit si leagturile cu fiii fiecaruia(initial vide, pana)
+la imlplementarea arborelui, pe care, in continuare, l-am construit extragand, rand pe rand,
+primele doua noduri din heap si construindu-le parintele, adunannd frecventele si concatenandu-le
+numele, apoi am creat legaturile intre acestea si parinte. Procesul se repeta pana cand in heap
+ramane doar un singur element, care va fi radacina arborelui si cu ajutorul careia vom reusi sa 
+accesam toate nodurile din arbore. Asadar, dupa aceasta vom elibera memoria ocupata de heap, 
+deoarece acum avem arborele contruit. Acesta a fost trunchiul comun al celor 4 cerinte. Mai departe,
+in functie de argumentele primite din linia de comanda asupra cerintei, am realizat, pentru fiecare
+caz in parte, citirile aferente si am implementat algoritmii ce urmeaza pentru fiecare task in parte:
+
+1.Cerinta 1
+    Pentru a afisa satelitii din arbore, pe niveluri, am aplicat algoritmul BFS(Breadth First Search),
+clasic, folosindu-ma, de o coada. Singurul "artificiu" din rezolvare este faptul ca, pentru a stii cand
+mi se termina un nivel si cand sa trec la linia urmatoare in afisare, m-am folosit de un nod "dummy",
+cu valoarea NULL, pe post de "bariera" intre niveluri, pe care il adaugam in coada la finalul fiecarui
+nivel terminat.
+
+2.Cerinta 2
+    Pentru a decodifica sirul de 0 si 1 primit ca input, am parcurs arborele incepand de la radacina
+si am "coborat" in stanga(0) sau dreapta(1), pana cand am ajuns la o frunza, moment in care afisam
+numele satelitului aferent nodului frunza si reluam parcurgerea, incepand tot din radacina. Acest 
+proces se repeta pana cand epuizez toate caracterele din codificare.
+
+3.Cerinta 3
+    Pentru a codifica fiecare dintre satelitii primiti ca input, din nou, am parcurs arborele
+incepand de la radacina si am "coborat" in acesta tinand cont de criteriul ca in numele fiului
+catre care cobor trebuia sa se regaseasca concatenat si numele satelitului cautat, conform 
+criteriilor impuse de cerinta. Aici am folosit un alt "artificiu", pentru a evita eventuale erori in
+cautarea prezentei numelui: cum ar fi faptul ca noi am vrea sa facem codificarea lui S1 si am avea
+satelitul S2S11, care are ca fii pe S2 si S11, dar, din "strstr", simplu ar fi rezultat ca si S1
+este fiu al acestuia, ceea ce e gresit. Pentru a evita acest lucru, am folosit un "strstr" personalizat,
+ce, in momentul in care gaseste sirul cautat in string-ul mare, verifica si caracterul de dupa acesta,
+iar, daca el este cifra, inseamna ca acela nu este numele intreg al satelitului, deci avem o eroare.
+Daca gasim o litera, inseamna ca satelitul este, intr-adevar, fiu al acelui nod.
+
+4.Cerinta 4
+    Pentru a gasi parintele comun cel mai apropiat al tuturor satelitilor din input, initial, am luat
+primii doi sateliti si le-am gasit parintele, urmand ca, dupa acest pas si pana la epuizarea 
+satelitilor, sa obtin mereu cel mai de "jos" parinte dintre parintele anterior si satelitul curent.
+Am facut acest lucru folosindu-ma si aici de functia utilizata la cerinta 3,
+"strstr_pers", parcurgand arborele de la radacina, al carui nume, evident, contine numele amandurora, deci
+este parinte comun, si "coborand" in pana la ultimul nod in al carui nume apar concatenate
+numele celor doi sateliti primiti ca parametru, ceea ce inseamna ca le este parinte.
+
+!!!Toate aspectele ceva mai amanuntite cu privire la cod si implementari se pot regasi in comentarii!!!

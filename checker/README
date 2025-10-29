@@ -1,0 +1,59 @@
+Sandu Bogdan-Stefan(311CC)
+
+În implementarea rezolvării problemei, toate operațiile 
+cerute se vor realiza asupra unui element de tip browser, 
+numit "chrome". Pe lângă structurile date în enunț, am 
+adăugat structura "stack", sub forma unei liste simplu înlănțuite, 
+cu un câmp de tip pagină și altul ce conține adresa următorului 
+element din stivă. În main, începem prin inițializarea vectorului 
+în care păstrăm paginile, alocat dinamic, cu  "nr_pag" + 1 elemente, 
+citite din fișier, și pe a cărui poziție 0 plasăm pagina "default" 
+a fiecărui tab. Inițializăm browser-ul cu tab-ul și  pagina inițială, 
+apoi începem să citim operațiile pe care trebuie să le efectuăm. 
+Pentru tratarea acestora, am folosit funcția prelucrare, care elimină 
+spațiile și caracterul '\n' de la finalul instrucțiunii. De asemenea,
+pentru comenzile de forma "instrucțiune ID", am folosit funcțiile "Id" și 
+"Id_h" pentru a returna ID-ul ca întreg. După aceasta, se caută operația 
+dorită, comparând șirurile obținute, și se apelează funcția corespunzătoare 
+acesteia. Funcția "new_tab" creează și adaugă un nou tab la browser, facand
+un element nou de tip tab și adăugându-l în lista de tab-uri. Funcția "close"
+are rolul de a închide tab-ul curent și de a-l șterge din listă. După ce 
+se verifică să nu se șteargă santinela, se caută elementul curent în listă.
+Când este găsit, se dezalocă memoria pentru stivele tab-ului, apoi pentru
+tab în sine, iar, la final, pentru elementul din lista. Noul tab curent devine
+cel anterior actualului. Funcția "open" deschide tab-ul cu ID-ul dat, dacă 
+acesta există. Se pornește de la primul tab din listă și se caută. Dacă nu 
+este găsit, se afișează o eroare. Dacă este găsit, tab-ul curent este 
+actualizat. Funcția "next" modifică tab-ul curent în cel de după acesta. 
+Dacă tab-ul curent este ultimul din listă, este necesară o deplasare 
+suplimentară pentru a evita atribuirea santinelei. Funcția "prev" funcționează 
+similar cu "next", doar că mută tab-ul curent în cel anterior. Dacă tab-ul 
+este primul din listă, se tratează cazul separat. Funcția "pageid" adaugă 
+pagina curentă în stiva paginilor precedente(backward) folosind push. Apoi, 
+curente îi este atribuită o pagină nouă, a carei existența a fost verificată
+in prealabil, prin funcția "Id". După aceasta, stiva paginilor urmatoare
+(forward) este eliberată cu "pop". În funcția "backward", se 
+verifică dacă se poate extrage un element din stiva backward. Dacă se poate, 
+pagina curentă este pusă în stiva forward prin "push", actualizată cu vârful 
+stivei backward, apoi acesta este eliminat prin "pop". Comportamentul funcției 
+"forward" este identic, doar logica este inversată: se mută pagina curentă 
+în backward, se actualizează cu vârful din forward, care apoi este eliminat. 
+Funcția "print" parcurge lista de tab-uri începând de la tab-ul curent și 
+afișează ID-ul fiecărui tab, exceptand santinela, până când se revine la tab-ul 
+curent. La final, se afișează și descrierea paginii curente. In funcția 
+"print_history", initial, se verifică existența tab-ului cu id-ul cerut, 
+iar dacă nu există, se afișează un mesaj de eroare. Dacă este găsit, se creează 
+o stivă intermediară in care se copiaza paginile din stiva forward, în ordine inversă, 
+care sunt apoi parcurse și afișate, eliberând memoria ocupata la fiecare pas. 
+Apoi se parcurge și se afișează stiva backward, nemaifiind nevoie de o alta stiva, 
+elementele fiind in ordinea ceruta. În main, după executarea celor "nr_op" pași, 
+trebuie eliberată toată memoria utilizată: se eliberează descrierea fiecărei 
+pagini din vectorul inițial, alocata dinamic, apoi vectorul în sine. Ulterior, 
+se parcurge lista de tab-uri și se eliberează backwardstack și forwardstack, 
+nu și pagina curentă, care a fost deja eliberată(din vectorul de pagini anterior).
+Abia apoi se da free si la tab in sine și elementul din listă. In sfarsit, se 
+eliberează santinela și obiectul browser.
+
+Punctajul obtinut la testele rulate de checker-ul local:
+Total: 100/100
+Valgrind: 20/20
